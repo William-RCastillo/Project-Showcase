@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Domicilios</title>
+</head>
+<body>
+<h1>Sistema de Administracion de Domicilios (SAD)</h1>
+<div>
+    Numero de Domicilios: {{no_domicilio}}
+</div>
+<div>
+    <br>
+    <a href="nuevo_domicilio">Agregar Domicilio</a >
+</div>
+<br>
+<div>
+    <table border="1">
+        <thead>
+        <tr>
+            <th>Id</th>
+            <th>Calle</th>
+            <th>No_calle</th>
+            <th>Pais</th>
+            <th></th>
+            <th></th>
+            <th></th>
+        </tr>
+        </thead>
+        <tbody>
+        {% for domicilio in domicilios %}
+        <tr>
+            <td>{{domicilio.id}}</td>
+            <td>{{domicilio.calle}}</td>
+            <td style="text-align: center;">{{domicilio.no_calle}}</td>
+            <td>{{domicilio.pais}}</td>
+            <td><a href="detalle_domicilio/{{domicilio.id}}">Ver</a></td>
+            <td><a href="editar_domicilio/{{domicilio.id}}">Editar</a></td>
+            <td><a href="eliminar_domicilio/{{domicilio.id}}">Eliminar</a></td>
+        </tr>
+        {% endfor %}
+        </tbody>
+    </table>
+</div>
+<br>
+<div>
+    <h3>
+        <a href="inicio">Inicio</a>
+    </h3>
+</div>
+</body>
+</html>

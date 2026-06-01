@@ -1,0 +1,41 @@
+et
+
+//Get Max and Min date from oders table
+
+//MaxDate=(Date.From(DateTime.LocalNow())),
+
+//MaxDate=List.Max(Inventario[FechaEntrada]),
+
+MaxDate=Date.FromText("2014/12/31"),
+
+MinDate=List.Min(RH[FechaContrato]),
+
+//MinDate=Date.FromText("2021/01/01"),
+
+NoDays= Number.From(MaxDate-MinDate)+1,
+
+Origen = List.Dates(MinDate, NoDays, #duration(1, 0, 0, 0)),
+
+#"Convertida en tabla" = Table.FromList(Origen, Splitter.SplitByNothing(), null, null, ExtraValues.Error),
+
+#"Columnas con nombre cambiado" = Table.RenameColumns(#"Convertida en tabla",{{"Column1", "Fecha"}}),
+
+#"Tipo cambiado" = Table.TransformColumnTypes(#"Columnas con nombre cambiado",{{"Fecha", type date}}),
+
+#"Columna duplicada" = Table.DuplicateColumn(#"Tipo cambiado", "Fecha", "Fecha - Copia"),
+
+#"Columnas con nombre cambiado1" = Table.RenameColumns(#"Columna duplicada",{{"Fecha - Copia", "Dia semana"}}),
+
+#"Nombre del día extraído" = Table.TransformColumns(#"Columnas con nombre cambiado1", {{"Dia semana", each Date.DayOfWeekName(_), type text}}),
+
+#"Día de la semana insertado" = Table.AddColumn(#"Nombre del día extraído", "Día de la semana", each Date.DayOfWeek([Fecha]), Int64.Type),
+
+#"Nombre del mes insertado" = Table.AddColumn(#"Día de la semana insertado", "Nombre del mes", each Date.MonthName([Fecha]), type text),
+
+#"A–o insertado" = Table.AddColumn(#"Nombre del mes insertado", "Año", each Date.Year([Fecha]), Int64.Type),
+
+#"Columnas combinadas" = Table.CombineColumns(Table.TransformColumnTypes(#"A–o insertado", {{"Año", type text}}, "es-419"),{"Nombre del mes", "Año"},Combiner.CombineTextByDelimiter("", QuoteStyle.None),"AñoMes")
+
+in
+
+#"Columnas combinadas"

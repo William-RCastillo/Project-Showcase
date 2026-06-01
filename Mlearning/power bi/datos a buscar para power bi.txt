@@ -1,0 +1,82 @@
+Formulas aplicadas en power bi para conseguir
+
+Compras:
+Ontime: Son todas las entregas a tiempo
+Ontime = CALCULATE(Compras[Ordenes de compra],FILTER(compras,Compras[Cumplimiento De Entrega]="si"))/Compras[Ordenes de compra]
+
+Infull: si se entregó la cantidad total solicitada
+InFull = DIVIDE(CALCULATE([Ordenes de compra],FILTER(Compras,Compras[Cumplimiento de Cantidad]="Si")),Compras[Ordenes de compra],0)
+
+OTIF:mide la capacidad de una empresa para entregar pedidos completos y puntuales. Evalúa dos aspectos
+OTIF = [Ontime]*[InFull]
+
+
+Promedio mensual Monto = DIVIDE([Monto pagado],DISTINCTCOUNT(Calendario[AñoMes]),0)
+
+Cumplimiento LeadTime = CALCULATE(Compras[Ordenes de compra],FILTER(Compras,Compras[Leadtime]="si"))/Compras[Ordenes de compra]
+
+Cantidad devuelta = SUM(Compras[CantidadDevuelta])
+
+Variacion Cantidad = SUM(Compras[CantidadPedida])-SUM((Compras[CantidadRecibida]))
+
+
+Producción:
+
+Costo de Produccion = SUM(Produccion[CostoStandard])
+
+Locaciones de Fabrica = DISTINCTCOUNT(Produccion[LocationID]) 
+
+Productos en Proceso = Produccion[Cantidad Producida]-Produccion[Productos Terminados]
+
+Valor de Produccion = SUM(Produccion[preciolista])
+
+Rentabilidad Esperada = 1-DIVIDE(Produccion[Costo de Produccion],[Valor de Produccion],0)
+
+Variedad de Productos = DISTINCTCOUNT(Produccion[ProductID])
+
+Ventas
+
+Total Ventas = SUM(Ventas[Total])
+
+Transacciones = DISTINCTCOUNT(Ventas[OrderID])
+
+cantidad Vendida = SUM(Ventas[Cantidad])
+
+Venta Media = DIVIDE(Ventas[Ventas],Ventas[Transacciones],0)
+
+Cantidad Media = DIVIDE([cantidad Vendida],Ventas[Transacciones],0)
+
+Rotacion Mensual = DIVIDE([cantidad Vendida],DISTINCTCOUNT(Calendario[AñoMes]),0)
+
+Clientes que Compraron = DISTINCTCOUNT(Ventas[CustomerID])
+
+
+RRHH
+
+Contrataciones = COUNTROWS(RH)
+
+Activos = CALCULATE([Contrataciones],FILTER(rh,RH[Activo]="si"))
+
+Antiguedad promedio Activos = CALCULATE(AVERAGE(RH[Antiguedad]),FILTER(RH,RH[Activo]="si"))
+
+Antiguedad promedio Retirados = CALCULATE(AVERAGE(RH[Antiguedad]),FILTER(RH,RH[Activo]="no"))
+
+Retirados = CALCULATE([Contrataciones],FILTER(RH,RH[Activo]="no"))
+
+"""
+Total acumulado de Contrataciones en FechaContrato = 
+CALCULATE(
+	[Contrataciones],
+	FILTER(
+		ALLSELECTED('RH'[FechaContrato]),
+		ISONORAFTER('RH'[FechaContrato], MAX('RH'[FechaContrato]), DESC)
+	)
+)
+"""
+
+Rotacion Personal = [Retirados]/(([Contrataciones]+[Total acumulado de Contrataciones en FechaContrato])/2)
+
+
+Clientes 
+
+Clientes Registrados = DISTINCTCOUNT(Clientes[BusinessEntityID])

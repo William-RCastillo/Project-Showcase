@@ -1,0 +1,21 @@
+# Ignorar archivo de video grande que supera el límite de GitHub (100MB)
+clase de importacion.mp4
+
+# Carpetas excluidas por el usuario
+certificados/
+PythonProject/
+python grupo/
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+venv/
+.venv/
+env/
+.env
+
+# Entornos virtuales y de IDE
+.idea/
+.vscode/
+.DS_Store
