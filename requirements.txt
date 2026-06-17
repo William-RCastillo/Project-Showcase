@@ -1,0 +1,7 @@
+Django>=5.1,<6.1
+djangorestframework>=3.15,<3.16
+django-cors-headers>=4.7,<4.8
+psycopg2-binary>=2.9,<3.0
+django-environ>=0.11,<0.12
+djangorestframework-simplejwt>=5.4,<5.5
+django-filter>=25.2,<26.0

@@ -1,0 +1,6 @@
+codigo,nombre,descripcion,precio,stock_quantity
+PROD001,Producto de Prueba 1,Descripcion del producto 1,10.50,100
+PROD002,Producto de Prueba 2,Descripcion del producto 2,25.00,50
+PROD003,Producto de Prueba 3,Descripcion del producto 3,5.99,200
+PROD004,Producto de Prueba 4,Descripcion del producto 4,100.00,10
+PROD005,Producto de Prueba 5,Descripcion del producto 5,15.75,75
